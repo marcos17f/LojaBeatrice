@@ -1,49 +1,54 @@
 # Site Beatrice
 
 Vitrine da boutique Beatrice (Bom Jesus-PI) com catálogo e sacola de compras.
-O pedido é finalizado pelo WhatsApp da loja: o site monta a mensagem e o
-pagamento e o frete são combinados na conversa. Não há backend nem pagamento no site.
+O pedido é finalizado pelo WhatsApp da loja: o site monta a mensagem e o pagamento
+e o frete são combinados na conversa. Não há backend nem pagamento no site.
 
-Next.js (App Router) + TypeScript + Tailwind + GSAP.
+Next.js (App Router) + TypeScript + GSAP, com o layout e os efeitos do site da Triccy
+adaptados à identidade da Beatrice (creme, café e dourado).
 
 ## Rodar
 
 ```bash
 npm install
 npm run dev      # http://localhost:3500
-npm test         # testes da sacola e da mensagem do WhatsApp
+npm test         # sacola, mensagem do WhatsApp, catálogo e "nenhuma marca de outro site"
 npm run build
 ```
+
+## Estrutura da página
+
+Hero em mosaico de vídeos → faixa de frases → Categorias → Manifesto → Looks ("Monte seu look")
+→ Coleção em fotos → Na arara → Peças → Provadores → Elas usam → A Beatrice → Cartão Presente
+→ Trocas → Visite a loja → Rodapé. Menu flutuante de vidro, cursor e chat de WhatsApp em todas.
+Os efeitos respeitam `prefers-reduced-motion`.
 
 ## Onde trocar as informações
 
 | O quê | Onde |
 |---|---|
-| WhatsApp, endereço, horário, política de trocas, links | `data/loja.json` |
-| Peças, preços, tamanhos, cores, disponibilidade | `data/produtos.json` |
-| Looks do carrossel e pins da foto "Veja no corpo" | `data/looks.json` |
-| Fotos e vídeos | `public/midia/` |
-
-`data/produtos.json` hoje é gerado por `data/gerar-produtos.cjs` (`node data/gerar-produtos.cjs`);
-depois de ajustar os preços reais, dá para editar o JSON direto e apagar o script.
+| WhatsApp, Instagram, endereço, horário, política de trocas | `data/catalog.ts` (topo do arquivo) |
+| Peças, preços, tamanhos, looks, listas de mídia | `data/catalog.ts` |
+| Fotos e vídeos | `public/media/` |
+| Cores e fontes | `app/globals.css` (variáveis no topo) e `app/layout.tsx` |
+| Texto do manifesto e de "A Beatrice" | `components/Manifesto.tsx` e `components/ABeatrice.tsx` |
 
 O número do WhatsApp deve ter DDI + DDD, só dígitos (ex.: `5589999999999`).
-Peça indisponível: `"disponivel": false`.
+Um look com várias peças é `pieces: ["id-1", "id-2"]` em `looks`, com fotos das peças soltas.
 
-## Efeitos da página
+### Mídia
 
-Loader com o "B" (1× por sessão), hero em vídeo com lente de vidro, categorias gigantes
-que filtram a Coleção, "Veja no corpo" (pins na foto), "Monte seu look" (carrossel 3D),
-"Na arara", manifesto com texto que aparece no scroll e rodapé com "B" gigante.
-Tudo respeita `prefers-reduced-motion`. Em `data/looks.json`, cada look usa `produtoId`
-de `data/produtos.json`; um look com mais de uma peça precisa de foto do conjunto completo.
+`scripts/midia.py` otimiza as fotos e vídeos escolhidos da pasta baixada do Instagram
+(`Downloads\_lojabeatrice`, que não vai para o repositório) para `public/media`. A escolha está em
+`scripts/midia.json` (nomes dos arquivos). Precisa de Pillow e ffmpeg.
 
 ## Pendências antes de publicar
 
-- **WhatsApp real da loja**: o número em `data/loja.json` é um exemplo.
-- **Preços reais**: os de `data/produtos.json` são de exemplo, assim como os ids `exemplo-*`.
+- **WhatsApp real da loja**: o número em `data/catalog.ts` é um exemplo.
+- **Preços reais**: os de `data/catalog.ts` são de exemplo.
 - **Horário de funcionamento e texto de trocas**: são exemplos.
+- **A Beatrice**: texto provisório; faltam a história e a foto da dona.
+- **Manifesto**: texto provisório, a loja revisa.
 - **Fotos das peças soltas** (blusa, calça, bolsa) para looks com 2 ou mais peças; hoje cada look tem 1 peça.
-- **Texto do manifesto** é provisório (`components/Manifesto.tsx`).
 - **Autorização** da loja e das pessoas que aparecem nas fotos e vídeos.
 - Domínio e repositório remoto.
