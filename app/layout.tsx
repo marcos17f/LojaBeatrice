@@ -1,45 +1,21 @@
-import type { Metadata } from "next";
-import { Cormorant_Garamond, Jost } from "next/font/google";
-import "./globals.css";
-import CartDrawer from "@/components/CartDrawer";
-import { CartProvider } from "@/components/CartProvider";
+import type { Metadata } from "next"
+import { Cormorant_Garamond, Inter } from "next/font/google"
+import "./globals.css"
 
-const serif = Cormorant_Garamond({
-  variable: "--font-serif",
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
-});
-
-const sans = Jost({
-  variable: "--font-sans",
-  subsets: ["latin"],
-  weight: ["300", "400", "500"],
-});
+const display = Cormorant_Garamond({ subsets: ["latin"], weight: ["400", "500", "600", "700"], variable: "--f-display" })
+const body = Inter({ subsets: ["latin"], variable: "--f-body" })
 
 export const metadata: Metadata = {
   title: "Beatrice | Moda com elegância e exclusividade",
-  description:
-    "Boutique de moda feminina em Bom Jesus-PI. Enviamos para todo o Brasil.",
-};
+  description: "Boutique de moda feminina em Bom Jesus, PI. Vestidos, conjuntos e looks selecionados. Enviamos para todo o Brasil.",
+  openGraph: { title: "Beatrice | Moda com elegância e exclusividade", description: "Boutique de moda feminina em Bom Jesus, PI.", locale: "pt_BR" },
+  icons: { icon: "/media/brand/b.svg" },
+}
 
-// Decide o loader antes da hidratação: quem já viu ou prefere menos movimento nunca enxerga a tela creme.
-const decideLoader = `try{if(sessionStorage.getItem("beatrice:loader")==="1"||matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.dataset.loader="skip"}catch(e){}`;
-
-export default function RootLayout({ children }: LayoutProps<"/">) {
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="pt-BR" className={`${serif.variable} ${sans.variable}`} suppressHydrationWarning>
-      <head>
-        <script dangerouslySetInnerHTML={{ __html: decideLoader }} />
-        <noscript>
-          <style>{`.loader-tela{display:none}`}</style>
-        </noscript>
-      </head>
-      <body>
-        <CartProvider>
-          {children}
-          <CartDrawer />
-        </CartProvider>
-      </body>
+    <html lang="pt-BR" className={`${display.variable} ${body.variable}`}>
+      <body>{children}</body>
     </html>
-  );
+  )
 }

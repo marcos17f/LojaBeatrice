@@ -1,5 +1,5 @@
 import { describe, expect, test } from "vitest";
-import { adicionar, alterarQtd, chaveLinha, reconciliar, remover, total } from "./cart";
+import { adicionar, alterarQtd, chaveLinha, reconciliar, remover, total, trocarTamanho } from "./cart";
 import type { Linha, Produto } from "./types";
 
 const vestido: Linha = { id: "v1", nome: "Vestido", preco: 100, tamanho: "M", cor: "rosa", qtd: 1 };
@@ -64,5 +64,24 @@ describe("reconciliar com o catálogo", () => {
   test("descarta linha com tamanho ou cor que não existem mais", () => {
     expect(reconciliar([{ ...vestido, tamanho: "GG" }], [produto])).toEqual([]);
     expect(reconciliar([{ ...vestido, cor: "azul" }], [produto])).toEqual([]);
+  });
+});
+
+describe("trocarTamanho", () => {
+  const sem: Linha = { id: "v1", nome: "Vestido", preco: 100, qtd: 1 };
+
+  test("define o tamanho de uma linha sem tamanho", () => {
+    const r = trocarTamanho([sem], chaveLinha(sem), "M");
+    expect(r).toEqual([{ ...sem, tamanho: "M" }]);
+  });
+
+  test("junta as quantidades se a mesma peça já existe no tamanho escolhido", () => {
+    const m: Linha = { ...sem, tamanho: "M", qtd: 2 };
+    const r = trocarTamanho([sem, m], chaveLinha(sem), "M");
+    expect(r).toEqual([{ ...m, qtd: 3 }]);
+  });
+
+  test("chave desconhecida não muda nada", () => {
+    expect(trocarTamanho([sem], "zzz", "M")).toEqual([sem]);
   });
 });

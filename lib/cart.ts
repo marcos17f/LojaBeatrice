@@ -31,3 +31,14 @@ export function reconciliar(linhas: Linha[], produtos: Produto[]): Linha[] {
     return [{ ...l, nome: p.nome, preco: p.preco }];
   });
 }
+
+// Muda o tamanho de uma linha; se a mesma peça já existe nesse tamanho, soma as quantidades.
+export function trocarTamanho(linhas: Linha[], chave: string, tamanho: string): Linha[] {
+  const origem = linhas.find((l) => chaveLinha(l) === chave);
+  if (!origem) return linhas;
+  const destino = chaveLinha({ ...origem, tamanho });
+  if (destino === chave) return linhas;
+  const existente = linhas.find((l) => chaveLinha(l) === destino);
+  if (!existente) return linhas.map((l) => (l === origem ? { ...l, tamanho } : l));
+  return linhas.flatMap((l) => (l === origem ? [] : l === existente ? [{ ...l, qtd: l.qtd + origem.qtd }] : [l]));
+}

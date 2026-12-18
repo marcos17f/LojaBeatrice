@@ -3,7 +3,7 @@ import { join } from "node:path";
 import { expect, test } from "vitest";
 
 // O redesign é inspirado em outro site; nada da marca dele pode vazar para a Beatrice.
-const PROIBIDO = /triccy|tricô|trico\b|5517997721592/i;
+const PROIBIDO = /triccy|tricô|trico\b|5517997721592|99772-?1592|daniela|perfil\.webp/i;
 const PASTAS = ["app", "components", "data", "lib"];
 const TEXTO = /\.(tsx?|css|json|cjs|mjs|md)$/;
 
