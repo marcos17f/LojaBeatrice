@@ -1,0 +1,184 @@
+[
+  {
+    "id": "exemplo-vestido-rose",
+    "nome": "Vestido Rosé",
+    "preco": 289.9,
+    "categoria": "vestidos",
+    "fotos": [
+      "/placeholder.svg"
+    ],
+    "tamanhos": [
+      "P",
+      "M",
+      "G"
+    ],
+    "cores": [
+      "rosé",
+      "preto"
+    ],
+    "disponivel": true,
+    "destaque": true
+  },
+  {
+    "id": "exemplo-vestido-longo",
+    "nome": "Vestido Longo Verde",
+    "preco": 329.9,
+    "categoria": "vestidos",
+    "fotos": [
+      "/placeholder.svg"
+    ],
+    "tamanhos": [
+      "P",
+      "M",
+      "G"
+    ],
+    "cores": [
+      "verde"
+    ],
+    "disponivel": true
+  },
+  {
+    "id": "exemplo-conjunto-linho",
+    "nome": "Conjunto de Linho",
+    "preco": 259.9,
+    "categoria": "conjuntos",
+    "fotos": [
+      "/placeholder.svg"
+    ],
+    "tamanhos": [
+      "P",
+      "M",
+      "G"
+    ],
+    "cores": [
+      "areia",
+      "branco"
+    ],
+    "disponivel": true,
+    "destaque": true
+  },
+  {
+    "id": "exemplo-conjunto-alfaiataria",
+    "nome": "Conjunto Alfaiataria",
+    "preco": 349.9,
+    "categoria": "conjuntos",
+    "fotos": [
+      "/placeholder.svg"
+    ],
+    "tamanhos": [
+      "P",
+      "M",
+      "G"
+    ],
+    "cores": [
+      "preto"
+    ],
+    "disponivel": true
+  },
+  {
+    "id": "exemplo-blusa-seda",
+    "nome": "Blusa Cetim",
+    "preco": 139.9,
+    "categoria": "blusas",
+    "fotos": [
+      "/placeholder.svg"
+    ],
+    "tamanhos": [
+      "P",
+      "M",
+      "G"
+    ],
+    "cores": [
+      "champanhe",
+      "vinho"
+    ],
+    "disponivel": true
+  },
+  {
+    "id": "exemplo-calca-wide",
+    "nome": "Calça Wide Leg",
+    "preco": 219.9,
+    "categoria": "calcas",
+    "fotos": [
+      "/placeholder.svg"
+    ],
+    "tamanhos": [
+      "36",
+      "38",
+      "40",
+      "42"
+    ],
+    "cores": [],
+    "disponivel": true
+  },
+  {
+    "id": "exemplo-agro-camisa",
+    "nome": "Camisa Agrotec Show",
+    "preco": 179.9,
+    "categoria": "agrotec-show",
+    "fotos": [
+      "/placeholder.svg"
+    ],
+    "tamanhos": [
+      "P",
+      "M",
+      "G"
+    ],
+    "cores": [
+      "jeans"
+    ],
+    "disponivel": true
+  },
+  {
+    "id": "exemplo-saia-esgotada",
+    "nome": "Saia Midi Plissada",
+    "preco": 199.9,
+    "categoria": "saias",
+    "fotos": [
+      "/placeholder.svg"
+    ],
+    "tamanhos": [
+      "P",
+      "M",
+      "G"
+    ],
+    "cores": [],
+    "disponivel": false
+  },
+  {
+    "id": "exemplo-cartao-100",
+    "nome": "Cartão Presente R$ 100",
+    "preco": 100,
+    "categoria": "cartao-presente",
+    "fotos": [
+      "/placeholder.svg"
+    ],
+    "tamanhos": [],
+    "cores": [],
+    "disponivel": true
+  },
+  {
+    "id": "exemplo-cartao-200",
+    "nome": "Cartão Presente R$ 200",
+    "preco": 200,
+    "categoria": "cartao-presente",
+    "fotos": [
+      "/placeholder.svg"
+    ],
+    "tamanhos": [],
+    "cores": [],
+    "disponivel": true
+  },
+  {
+    "id": "exemplo-cartao-300",
+    "nome": "Cartão Presente R$ 300",
+    "preco": 300,
+    "categoria": "cartao-presente",
+    "fotos": [
+      "/placeholder.svg"
+    ],
+    "tamanhos": [],
+    "cores": [],
+    "disponivel": true
+  }
+]
