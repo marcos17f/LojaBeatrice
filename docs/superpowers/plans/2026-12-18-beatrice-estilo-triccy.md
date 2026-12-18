@@ -20,7 +20,6 @@
 - Mobile 390 px sem scroll horizontal; JS inicial ≤ ~250 kB gzip; vídeos sem áudio, com poster.
 - `localStorage`/`sessionStorage` sempre em try/catch. Chave do carrinho: `beatrice:sacola` (formato `Linha[]` de `lib/types.ts`).
 - Mídia só do que está limpo (sem preço/nome escrito na foto). Mídia nova entra em `public/media/` otimizada (fotos ≤1200 px JPEG q80; vídeos 720p, `-an`, ≤12 s cada).
-- Sem menção a Claude/Anthropic em commits ou arquivos.
 
 ## Review Focus
 

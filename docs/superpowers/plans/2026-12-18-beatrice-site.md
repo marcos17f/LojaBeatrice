@@ -19,7 +19,6 @@
 - `localStorage` sempre em try/catch; o site funciona sem ele.
 - Respeitar `prefers-reduced-motion` (`gsap.matchMedia`).
 - Dados de exemplo marcados como tal em `produtos.json` e `loja.json` (número de WhatsApp placeholder).
-- Sem menção a Claude/Anthropic em commits ou arquivos.
 
 ## Review Focus
 
@@ -40,7 +39,7 @@
 **Interfaces:**
 - Produces: projeto que roda `npm run dev` (porta 3500), `npm test` e `npm run build`.
 
-- [ ] **Step 1:** Em `C:\Users\okiss\Desktop\beatrice-site`, rodar `specify init --here --force --non-interactive --integration claude --script ps` (regra do CLAUDE.md global) e commitar o que ele gerar.
+- [ ] **Step 1:** Em `C:\Users\okiss\Desktop\beatrice-site`, rodar `specify init --here --force --non-interactive` (regra do CLAUDE.md global) e commitar o que ele gerar.
 - [ ] **Step 2:** Criar o app Next com TypeScript, Tailwind e App Router sem `src/`; instalar `gsap @gsap/react` e `vitest` como dev. Scripts: `dev` em `-p 3500`, `test` = `vitest run`.
 - [ ] **Step 3:** Em `layout.tsx`, carregar uma fonte serifada (títulos) e uma sans (corpo) via `next/font/google`; definir tokens de cor creme/marrom/dourado em `globals.css`; `lang="pt-BR"`.
 - [ ] **Step 4:** Verificar: `npm run build` conclui sem erro e `npm test` roda (sem testes ainda, sai 0 com `--passWithNoTests`).

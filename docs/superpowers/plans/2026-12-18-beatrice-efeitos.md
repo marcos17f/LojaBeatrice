@@ -19,7 +19,6 @@
 - `sessionStorage`/`localStorage` sempre em try/catch.
 - Sem backend nem dependência paga. Consultar a documentação atual do GSAP (Context7) antes de usar `SplitText`/`Draggable`.
 - Dados de looks/pins referenciam `produtoId` de `data/produtos.json`; id desconhecido é ignorado, nunca quebra a página.
-- Sem menção a Claude/Anthropic em commits ou arquivos.
 
 ## Review Focus
 

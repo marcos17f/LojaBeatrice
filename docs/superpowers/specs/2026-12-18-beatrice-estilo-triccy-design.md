@@ -43,7 +43,6 @@ Backend, pagamento, CMS, estoque em tempo real, foto/história real da dona
 - Sem scroll horizontal em 390 px; JS inicial ≤ ~250 kB gzip.
 - Lógica testável mantida com Vitest (carrinho, mensagem do WhatsApp, storage,
   categorias, filtro).
-- Sem menção a Claude/Anthropic em commits ou arquivos.
 
 ## Pendências (dados que não temos)
 WhatsApp real, preços reais, horário, texto de trocas, história e foto da dona,
