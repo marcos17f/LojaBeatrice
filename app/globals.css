@@ -1,0 +1,29 @@
+@import "tailwindcss";
+
+:root {
+  --creme: #f6efe4;
+  --creme-escuro: #ebe0cf;
+  --cafe: #3b2a20;
+  --dourado: #b8913f;
+}
+
+@theme inline {
+  --color-creme: var(--creme);
+  --color-creme-escuro: var(--creme-escuro);
+  --color-cafe: var(--cafe);
+  --color-dourado: var(--dourado);
+  --font-serif: var(--font-serif);
+  --font-sans: var(--font-sans);
+}
+
+body {
+  background: var(--creme);
+  color: var(--cafe);
+  font-family: var(--font-sans), sans-serif;
+  font-weight: 300;
+}
+
+h1, h2, h3 {
+  font-family: var(--font-serif), serif;
+  font-weight: 500;
+}
