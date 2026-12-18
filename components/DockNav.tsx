@@ -119,7 +119,7 @@ export default function DockNav({ brand, tabs, cta, extra }: { brand?: { label: 
             )}
           </div>
         </div>
-        <div className="dk-mbody">
+        <div className="dk-mbody" inert={!mob}>
           <div className="dk-minner">
             {tabs.map((t, i) =>
               t.panel ? (
@@ -128,7 +128,7 @@ export default function DockNav({ brand, tabs, cta, extra }: { brand?: { label: 
                     {t.label}
                     <svg className="dk-chev" width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="m2 3.5 3 3 3-3" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" /></svg>
                   </button>
-                  <div className={`dk-msub${mt === i ? " on" : ""}`}>
+                  <div className={`dk-msub${mt === i ? " on" : ""}`} inert={mt !== i}>
                     <div>
                       {t.panel.items.map((it) => (
                         <a key={it.title} className="dk-mitem" href={it.href} onClick={go}>

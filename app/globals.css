@@ -132,6 +132,8 @@ h1,h2{font-weight:500;line-height:.92;letter-spacing:-.01em;text-transform:upper
 .hang h3{margin-top:12px;font-size:1.4rem;font-weight:600}
 .hang span{font-size:.85rem;color:var(--mute)}
 @media(max-width:799px){.rail{width:auto;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}.rail::-webkit-scrollbar{display:none}.hang{flex:0 0 62vw;scroll-snap-align:center}.arara{min-height:0}}
+/* sem o pin do scroll (movimento reduzido), a arara vira uma faixa rolável em qualquer largura */
+@media(prefers-reduced-motion:reduce){.rail{width:auto;overflow-x:auto;scroll-snap-type:x mandatory}.hang{flex:none;scroll-snap-align:center}.arara{min-height:0}}
 
 /* peças */
 .pecas{padding:clamp(70px,12vh,130px) var(--pad)}

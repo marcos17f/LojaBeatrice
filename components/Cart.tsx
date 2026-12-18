@@ -29,6 +29,7 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
   const [loaded, setLoaded] = useState(false)
   const [nome, setNome] = useState("")
   const fechar = useRef<HTMLButtonElement>(null)
+  const painel = useRef<HTMLElement>(null)
 
   // lê o storage só no cliente, depois da hidratação; descarta o que saiu do catálogo ou não é uma linha válida
   useEffect(() => {
@@ -39,12 +40,23 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     if (!open) return
-    const esc = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false)
-    addEventListener("keydown", esc)
+    const anterior = document.activeElement as HTMLElement | null
+    const focaveis = () => Array.from(painel.current?.querySelectorAll<HTMLElement>("button:not([disabled]), input, select, a[href]") ?? [])
+    // Esc fecha; Tab fica preso dentro da sacola
+    const tecla = (e: KeyboardEvent) => {
+      if (e.key === "Escape") return setOpen(false)
+      if (e.key !== "Tab") return
+      const l = focaveis()
+      if (!l.length) return
+      const atual = document.activeElement
+      if (e.shiftKey && atual === l[0]) { e.preventDefault(); l[l.length - 1].focus() }
+      else if (!e.shiftKey && atual === l[l.length - 1]) { e.preventDefault(); l[0].focus() }
+    }
+    addEventListener("keydown", tecla)
     const prev = document.body.style.overflow
     document.body.style.overflow = "hidden"
     fechar.current?.focus()
-    return () => { removeEventListener("keydown", esc); document.body.style.overflow = prev }
+    return () => { removeEventListener("keydown", tecla); document.body.style.overflow = prev; anterior?.focus() }
   }, [open])
 
   const add = useCallback((id: string, size?: string) => { setLines((ls) => adicionar(ls, linhaDe(id, size))); setOpen(true) }, [])
@@ -59,7 +71,7 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
     <CartCtx.Provider value={{ count, add, addMany, open: () => setOpen(true) }}>
       {children}
       {open && <div className="bag-ov" onClick={() => setOpen(false)} aria-hidden />}
-      <aside className={`bag ${open ? "on" : ""}`} role="dialog" aria-label="Sacola" aria-hidden={!open} inert={!open}>
+      <aside ref={painel} className={`bag ${open ? "on" : ""}`} role="dialog" aria-modal="true" aria-label="Sacola" aria-hidden={!open} inert={!open}>
         <header>
           <h2>Sua sacola <small>{count} {count === 1 ? "item" : "itens"}</small></h2>
           <button ref={fechar} onClick={() => setOpen(false)} aria-label="Fechar sacola">×</button>

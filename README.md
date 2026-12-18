@@ -4,7 +4,7 @@ Vitrine da boutique Beatrice (Bom Jesus-PI) com catálogo e sacola de compras.
 O pedido é finalizado pelo WhatsApp da loja: o site monta a mensagem e o pagamento
 e o frete são combinados na conversa. Não há backend nem pagamento no site.
 
-Next.js (App Router) + TypeScript + GSAP, com o layout e os efeitos do site da Triccy
+Next.js (App Router) + TypeScript + GSAP, com layout e efeitos inspirados em um site de referência,
 adaptados à identidade da Beatrice (creme, café e dourado).
 
 ## Rodar
