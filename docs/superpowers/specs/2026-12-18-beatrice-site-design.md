@@ -64,3 +64,63 @@ Enquanto faltarem, usar dados de exemplo claramente marcados como tal em
 ## Riscos
 - Sem estoque em tempo real, a confirmação de disponibilidade é manual no WhatsApp.
 - Fotos tiradas do Instagram sem autorização não devem ir para produção.
+
+---
+
+# Adendo: efeitos da referência (VideoPrega) — 18/12/2026
+
+Referência: `Desktop\VideoPrega.mp4`, gravação de uma landing de streetwear.
+Decisão do Marcos: **mesmos efeitos e estrutura, com a identidade da Beatrice**
+(creme/marrom/dourado, serifada, logo "B", fotos e vídeos da loja). Não copiar
+textos, marca nem imagens da referência. A barra lateral do vídeo (aviso de plano
+Pro) é interface de ferramenta e fica de fora.
+
+## Nova ordem da página
+Loader → Hero (vídeo + lente) → Categorias gigantes → Fora do provador →
+A rua é sua (looks) → Coleção (grade, já existente) → Direto da arara →
+Manifesto → Elas usam → Agrotec Show → Cartão Presente → Trocas → Visite a loja → Rodapé.
+
+## Efeitos
+1. **Loader**: o "B" dourado se desenha (SVG stroke) e a tela sobe. Uma vez por
+   sessão (`sessionStorage` em try/catch). Sem animação sob `prefers-reduced-motion`.
+2. **Hero**: vídeo da loja em tela cheia, título grande embaixo. Uma **lente de
+   vidro** circular (CSS `backdrop-filter` + gradientes, sem Three.js) segue o
+   mouse com `gsap.quickTo`; em toque, flutua sozinha. Substitui o hero em arco.
+3. **Categorias gigantes**: lista em caixa alta (Todas/Vestidos/Conjuntos/Saias/
+   Shorts, derivada do catálogo). A linha ativa ganha tarja marrom e miniaturas
+   de peças deslizam pelas laterais. Clicar aplica o filtro da Coleção e rola até ela.
+4. **Fora do provador**: foto grande da loja com pins; cada pin abre um cartão
+   com a peça (nome, preço, tamanho) e "Adicionar à sacola". Pins em `data/looks.json`.
+5. **A rua é sua**: carrossel 3D de looks (centro em foco, laterais desfocadas e
+   menores), arrastável e com setas/teclado. Painel "Compre o look": peças do look,
+   seletor de tamanho/cor por peça, total e "Adicionar o look" (soma as linhas ao
+   carrinho existente, uma por peça).
+6. **Direto da arara**: cartões de peças pendurados numa barra de latão por
+   cabides; balançam ao passar o mouse (e ao entrar na tela, no toque).
+7. **Manifesto**: seção escura com texto sobre a Beatrice que revela letra a
+   letra com o scroll (GSAP SplitText + ScrollTrigger). Texto é copy provisória,
+   a loja revisa.
+8. **Rodapé**: "B" gigante dourado cortado na base.
+
+## Dados novos
+`data/looks.json`: `{ id, nome, foto, itens: [{ produtoId }] }` e, para o "Fora do
+provador", `{ foto, pins: [{ x, y, produtoId }] }` (x/y em %). Um look pode ter 1
+item; looks com 2+ peças dependem de fotos das peças soltas fornecidas pela loja.
+
+## Lógica testável (Vitest)
+- `adicionarLook(linhas, itens)`: soma uma linha por peça; ignora peça indisponível.
+- `totalLook(itens)`: soma dos preços.
+- Resolução de `produtoId` desconhecido em looks/pins: item ignorado, sem quebrar.
+
+## Requisitos transversais
+- `prefers-reduced-motion`: loader pulado, lente estática, sem split de letras
+  (texto visível), carrossel sem transição longa.
+- Mobile: tudo que depende de hover tem equivalente em toque; carrossel por swipe.
+- Teclado: pins e carrossel focáveis, com `aria-label`; Esc fecha o cartão do pin.
+- Performance: animar só `transform`/`opacity`; vídeo do hero sem áudio e com poster.
+- Sem novo backend nem dependência de pago; SplitText vem no pacote `gsap`.
+
+## Riscos
+- A lente CSS é aproximação do orbe da referência, não refração real.
+- Fotos de estúdio são de peça única; looks de várias peças exigem mais fotos.
+- Mais efeitos aumentam o peso do JS; medir e adiar o que estiver abaixo da dobra.
