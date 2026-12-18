@@ -1,20 +1,22 @@
 "use client";
 
-import { useState } from "react";
 import produtos from "@/data/produtos.json";
+import { categoriasDe, filtroValido, rotulo } from "@/lib/categorias";
 import type { Produto } from "@/lib/types";
+import { useFiltro } from "./FiltroProvider";
 import ProdutoCard from "./ProdutoCard";
 
-const rotulo = (c: string) => c.replace(/-/g, " ").replace(/^./, (m) => m.toUpperCase());
+const catalogo = produtos as Produto[];
+const categorias = categoriasDe(catalogo);
 
 export default function Colecao() {
-  const lista = (produtos as Produto[]).filter((p) => p.categoria !== "cartao-presente");
-  const categorias = ["todas", ...new Set(lista.map((p) => p.categoria))];
-  const [filtro, setFiltro] = useState("todas");
+  const { filtro: bruto, setFiltro } = useFiltro();
+  const filtro = filtroValido(bruto, categorias);
+  const lista = catalogo.filter((p) => p.categoria !== "cartao-presente");
   const visiveis = filtro === "todas" ? lista : lista.filter((p) => p.categoria === filtro);
 
   return (
-    <section id="colecao" className="mx-auto max-w-6xl px-4 py-20 sm:px-6">
+    <section id="colecao" className="mx-auto max-w-6xl scroll-mt-4 px-4 py-20 sm:px-6">
       <h2 className="mb-8 text-4xl sm:text-5xl">Coleção</h2>
       <div className="mb-10 flex flex-wrap gap-2" role="group" aria-label="Filtrar por categoria">
         {categorias.map((c) => (
