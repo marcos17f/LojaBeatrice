@@ -27,3 +27,11 @@ h1, h2, h3 {
   font-family: var(--font-serif), serif;
   font-weight: 500;
 }
+
+@keyframes balanco {
+  0% { rotate: 0deg; }
+  25% { rotate: 5deg; }
+  55% { rotate: -4deg; }
+  80% { rotate: 2deg; }
+  100% { rotate: 0deg; }
+}
