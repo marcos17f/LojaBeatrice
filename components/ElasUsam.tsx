@@ -1,21 +1,17 @@
-import Image from "next/image";
+import { elasUsam } from "@/data/catalog"
 
-const fotos = ["elas-3", "elas-4", "elas-1", "elas-2", "elas-5", "elas-6"];
-
+// "Elas usam!": fotos das clientes em duas faixas que correm em sentidos opostos (CSS puro).
 export default function ElasUsam() {
+  const half = Math.ceil(elasUsam.length / 2)
+  const rows = [elasUsam.slice(0, half), elasUsam.slice(half)]
   return (
-    <section id="elas-usam" className="bg-creme-escuro px-4 py-20 sm:px-6">
-      <div className="mx-auto max-w-6xl">
-        <h2 data-revelar className="mb-2 text-4xl sm:text-5xl">Elas usam ✨</h2>
-        <p data-revelar className="mb-10">Looks reais de quem veste Beatrice.</p>
-        <div className="grid grid-cols-2 gap-3 md:grid-cols-3">
-          {fotos.map((f, i) => (
-            <div key={f} data-revelar className={`relative aspect-[4/5] overflow-hidden ${i % 2 ? "md:translate-y-8" : ""}`}>
-              <Image src={`/midia/${f}.jpg`} alt="Cliente da Beatrice usando uma peça da loja" fill sizes="(min-width: 768px) 33vw, 50vw" className="object-cover" />
-            </div>
-          ))}
+    <section className="elas" aria-labelledby="elas-h">
+      <h2 id="elas-h">Elas usam!</h2>
+      {rows.map((r, k) => (
+        <div key={k} className={`elas-row ${k ? "rev" : ""}`} aria-hidden={k ? true : undefined}>
+          <div className="elas-track">{[...r, ...r].map((s, i) => <img key={i} src={s} alt={i < r.length ? "Cliente usando uma peça da Beatrice" : ""} loading="lazy" draggable={false} />)}</div>
         </div>
-      </div>
+      ))}
     </section>
-  );
+  )
 }

@@ -1,11 +1,18 @@
+import ABeatrice from "@/components/ABeatrice"
+import Arara from "@/components/Arara"
+import Campanha from "@/components/Campanha"
 import Categorias from "@/components/Categorias"
 import Cursor from "@/components/Cursor"
+import ElasUsam from "@/components/ElasUsam"
 import Footer from "@/components/Footer"
 import Hero from "@/components/Hero"
 import Looks from "@/components/Looks"
 import Manifesto from "@/components/Manifesto"
 import Marquee from "@/components/Marquee"
 import Nav from "@/components/Nav"
+import Pecas from "@/components/Pecas"
+import Provadores from "@/components/Provadores"
+import RefreshScroll from "@/components/RefreshScroll"
 import WhatsAppChat from "@/components/WhatsAppChat"
 import { CartProvider } from "@/components/Cart"
 
@@ -22,9 +29,16 @@ export default function Home() {
         <Categorias />
         <Manifesto />
         <Looks />
+        <Campanha />
+        <Arara />
+        <Pecas />
+        <Provadores />
+        <ElasUsam />
+        <ABeatrice />
       </main>
       <Footer />
       <WhatsAppChat />
+      <RefreshScroll />
     </CartProvider>
   )
 }
