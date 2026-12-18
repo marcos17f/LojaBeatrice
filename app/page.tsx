@@ -1,15 +1,28 @@
+import Categorias from "@/components/Categorias"
 import Cursor from "@/components/Cursor"
 import Footer from "@/components/Footer"
+import Hero from "@/components/Hero"
+import Looks from "@/components/Looks"
+import Manifesto from "@/components/Manifesto"
+import Marquee from "@/components/Marquee"
 import Nav from "@/components/Nav"
 import WhatsAppChat from "@/components/WhatsAppChat"
 import { CartProvider } from "@/components/Cart"
+
+const FRASES = ["Moda com elegância e exclusividade", "Peças selecionadas", "Enviamos para todo o Brasil", "Compre pelo WhatsApp"]
 
 export default function Home() {
   return (
     <CartProvider>
       <Cursor />
       <Nav />
-      <main id="topo" style={{ minHeight: "70vh", paddingTop: 120 }} />
+      <main>
+        <Hero />
+        <Marquee items={FRASES} />
+        <Categorias />
+        <Manifesto />
+        <Looks />
+      </main>
       <Footer />
       <WhatsAppChat />
     </CartProvider>

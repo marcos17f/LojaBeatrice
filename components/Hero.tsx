@@ -1,29 +1,55 @@
-import loja from "@/data/loja.json";
-import LenteVidro from "./LenteVidro";
+"use client"
 
+import { useEffect, useRef } from "react"
+import gsap from "gsap"
+import { ScrollTrigger } from "gsap/ScrollTrigger"
+import Media from "./Media"
+import { heroReels, poster, waLink } from "@/data/catalog"
+
+// Abertura em vídeo: faixas verticais lado a lado (reels da loja), título que sobe letra por letra
+// e as faixas andam em velocidades diferentes quando o scroll começa.
 export default function Hero() {
+  const root = useRef<HTMLElement>(null)
+
+  useEffect(() => {
+    gsap.registerPlugin(ScrollTrigger)
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches
+    const ctx = gsap.context(() => {
+      if (reduce) return
+      gsap.from(".hero-char", { yPercent: 110, duration: 1.1, ease: "power4.out", stagger: 0.035, delay: 0.2 })
+      gsap.from(".hero-fade", { opacity: 0, y: 16, duration: 0.9, delay: 0.9, stagger: 0.12 })
+      gsap.from(".hero-col", { clipPath: "inset(100% 0 0 0)", duration: 1.2, ease: "power3.inOut", stagger: 0.12 })
+      gsap.utils.toArray<HTMLElement>(".hero-col video, .hero-col .ph").forEach((el, i) =>
+        gsap.to(el, { yPercent: 6 + i * 3, ease: "none", scrollTrigger: { trigger: root.current, start: "top top", end: "bottom top", scrub: true } }),
+      )
+    }, root)
+    return () => ctx.revert()
+  }, [])
+
+  const line = (t: string) => (
+    <span className="hero-line">
+      {[...t].map((c, i) => <span key={i} className="hero-char">{c === " " ? " " : c}</span>)}
+    </span>
+  )
+
   return (
-    <section className="relative flex min-h-[100svh] items-end overflow-hidden bg-cafe text-creme">
-      <video
-        className="absolute inset-0 h-full w-full object-cover object-[center_18%]"
-        src="/midia/hero.mp4"
-        poster="/midia/hero.jpg"
-        autoPlay
-        muted
-        loop
-        playsInline
-        aria-hidden="true"
-      />
-      <div className="absolute inset-0 bg-gradient-to-t from-cafe/85 via-cafe/20 to-cafe/30" />
-      <LenteVidro />
-      <div className="relative mx-auto w-full max-w-6xl px-4 pb-14 sm:px-6 sm:pb-20">
-        <p data-revelar className="mb-4 text-sm uppercase tracking-[0.3em] text-dourado">Bom Jesus · Piauí</p>
-        <h1 data-revelar className="max-w-4xl text-5xl leading-[1.02] sm:text-7xl lg:text-8xl">{loja.slogan}</h1>
-        <div data-revelar className="mt-8 flex flex-wrap gap-3">
-          <a href="#colecao" className="bg-creme px-8 py-3 text-cafe">Ver coleção</a>
-          <a href={`https://wa.me/${loja.whatsapp}`} target="_blank" rel="noopener" className="border border-creme px-8 py-3">Falar no WhatsApp</a>
-        </div>
+    <section id="topo" ref={root} className="hero" data-tone="dark">
+      <div className="hero-cols" aria-hidden>
+        {heroReels.map((v, i) => (
+          <div key={v} className={`hero-col c${i}`}>
+            <Media video={v} poster={poster(v)} label="Beatrice" eager />
+          </div>
+        ))}
       </div>
+      <div className="hero-shade" />
+      <div className="hero-copy">
+        <small className="hero-fade">Moda feminina · Bom Jesus, PI</small>
+        <h1 aria-label="Moda com elegância e exclusividade">{line("Moda com")}{line("elegância")}{line("e exclusividade")}</h1>
+        <a className="pill hero-fade" data-cursor="Ver" href="#looks">Ver os looks →</a>
+      </div>
+      <a className="hero-side hero-fade" href={waLink("Olá! Quero ver a nova coleção da Beatrice.")} target="_blank" rel="noopener noreferrer">
+        Enviamos para todo o Brasil<br /><b>Pedir pelo WhatsApp ↗</b>
+      </a>
     </section>
-  );
+  )
 }

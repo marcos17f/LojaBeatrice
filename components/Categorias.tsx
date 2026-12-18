@@ -1,65 +1,51 @@
-"use client";
+"use client"
 
-import Image from "next/image";
-import { useState } from "react";
-import produtos from "@/data/produtos.json";
-import { categoriasDe, filtroValido, rotulo } from "@/lib/categorias";
-import type { Produto } from "@/lib/types";
-import { useFiltro } from "./FiltroProvider";
+import { useEffect, useRef, useState } from "react"
+import gsap from "gsap"
+import { ScrollTrigger } from "gsap/ScrollTrigger"
+import Media from "./Media"
+import { categories, allProducts } from "@/data/catalog"
 
-const catalogo = produtos as Produto[];
-const categorias = categoriasDe(catalogo);
-
-// duas fotos de peças da categoria para as laterais; "todas" mistura as primeiras do catálogo
-const miniaturas = (c: string) =>
-  catalogo.filter((p) => p.categoria !== "cartao-presente" && (c === "todas" || p.categoria === c)).slice(0, 2);
-
+// Lista gigante que acende a categoria do centro conforme a rolagem; duas fotos da categoria
+// entram nas laterais sobre uma faixa café.
 export default function Categorias() {
-  const { filtro: bruto, setFiltro } = useFiltro();
-  const filtro = filtroValido(bruto, categorias);
-  const [foco, setFoco] = useState<string | null>(null);
-  const ativa = foco ?? filtro;
+  const root = useRef<HTMLElement>(null)
+  const [active, setActive] = useState(0)
 
-  const escolher = (c: string) => {
-    setFiltro(c);
-    const reduzido = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    document.getElementById("colecao")?.scrollIntoView({ behavior: reduzido ? "auto" : "smooth" });
-  };
+  useEffect(() => {
+    gsap.registerPlugin(ScrollTrigger)
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches
+    const ctx = gsap.context(() => {
+      const items = gsap.utils.toArray<HTMLElement>(".cat-item")
+      if (reduce) { gsap.set(items, { opacity: 1 }); return }
+      gsap.set(items, { opacity: 0.18 })
+      items.forEach((el, i) =>
+        ScrollTrigger.create({
+          trigger: el, start: "top 58%", end: "bottom 42%",
+          onToggle: (s) => { if (s.isActive) setActive(i); gsap.to(el, { opacity: s.isActive ? 1 : 0.18, x: s.isActive ? 24 : 0, duration: 0.35, overwrite: true }) },
+        }),
+      )
+    }, root)
+    return () => ctx.revert()
+  }, [])
+
+  const cover = (cat: string, n: number) => allProducts.filter((p) => p.cat === cat && p.imgs[0])[n]?.imgs[0]
 
   return (
-    <section aria-label="Categorias" className="overflow-hidden px-4 py-24 text-center sm:px-6" onPointerLeave={() => setFoco(null)}>
-      <ul className="mx-auto max-w-5xl">
-        {categorias.map((c) => {
-          const on = ativa === c;
-          return (
-            <li key={c} data-revelar className="relative">
-              <span
-                aria-hidden="true"
-                className={`absolute inset-x-0 inset-y-1 origin-center bg-cafe transition-transform duration-500 ease-out ${on ? "scale-x-100" : "scale-x-0"}`}
-              />
-              {miniaturas(c).map((p, i) => (
-                <span
-                  key={p.id}
-                  aria-hidden="true"
-                  className={`absolute top-1/2 hidden h-16 w-12 -translate-y-1/2 overflow-hidden transition-[transform,opacity] duration-500 ease-out sm:block ${i === 0 ? "left-[8%]" : "right-[8%]"} ${on ? "translate-x-0 opacity-100" : i === 0 ? "-translate-x-10 opacity-0" : "translate-x-10 opacity-0"}`}
-                >
-                  <Image src={p.fotos[0]} alt="" fill sizes="48px" className="object-cover" />
-                </span>
-              ))}
-              <button
-                onPointerEnter={() => setFoco(c)}
-                onFocus={() => setFoco(c)}
-                onBlur={() => setFoco(null)}
-                onClick={() => escolher(c)}
-                aria-pressed={filtro === c}
-                className={`relative w-full py-2 font-serif text-5xl uppercase leading-none tracking-tight transition-colors duration-300 sm:text-7xl lg:text-8xl ${on ? "text-creme" : "text-cafe"}`}
-              >
-                {rotulo(c)}
-              </button>
-            </li>
-          );
-        })}
+    <section id="categorias" ref={root} className="cats">
+      <div className="cats-band" aria-hidden />
+      <div className="cats-img l">
+        {categories.map((c, i) => <Media key={c.id} src={cover(c.id, 0)} label="" className={i === active ? "on" : ""} />)}
+      </div>
+      <div className="cats-img r">
+        {categories.map((c, i) => <Media key={c.id} src={cover(c.id, 1) ?? cover(c.id, 0)} label="" className={i === active ? "on" : ""} />)}
+      </div>
+      <p className="eyebrow">Tudo para o seu look</p>
+      <ul>
+        {categories.map((c) => (
+          <li key={c.id} className="cat-item"><a href="#pecas" data-cursor="Ver" onClick={() => window.dispatchEvent(new CustomEvent("beatrice:cat", { detail: c.id }))}>{c.label}</a></li>
+        ))}
       </ul>
     </section>
-  );
+  )
 }
