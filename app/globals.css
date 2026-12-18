@@ -35,3 +35,7 @@ h1, h2, h3 {
   80% { rotate: 2deg; }
   100% { rotate: 0deg; }
 }
+
+html[data-loader="skip"] .loader-tela {
+  display: none;
+}

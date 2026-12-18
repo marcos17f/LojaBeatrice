@@ -1,4 +1,4 @@
-# Site Beatrice — Design
+﻿# Site Beatrice — Design
 
 Boutique de moda feminina em Bom Jesus-PI (@_lojabeatrice, ~3 mil seguidores).
 Fonte: perfil do Instagram em 18/12/2026.
@@ -76,8 +76,8 @@ textos, marca nem imagens da referência. A barra lateral do vídeo (aviso de pl
 Pro) é interface de ferramenta e fica de fora.
 
 ## Nova ordem da página
-Loader → Hero (vídeo + lente) → Categorias gigantes → Fora do provador →
-A rua é sua (looks) → Coleção (grade, já existente) → Direto da arara →
+Loader → Hero (vídeo + lente) → Categorias gigantes → Veja no corpo →
+Monte seu look → Coleção (grade, já existente) → Na arara →
 Manifesto → Elas usam → Agrotec Show → Cartão Presente → Trocas → Visite a loja → Rodapé.
 
 ## Efeitos
@@ -89,13 +89,13 @@ Manifesto → Elas usam → Agrotec Show → Cartão Presente → Trocas → Vis
 3. **Categorias gigantes**: lista em caixa alta (Todas/Vestidos/Conjuntos/Saias/
    Shorts, derivada do catálogo). A linha ativa ganha tarja marrom e miniaturas
    de peças deslizam pelas laterais. Clicar aplica o filtro da Coleção e rola até ela.
-4. **Fora do provador**: foto grande da loja com pins; cada pin abre um cartão
+4. **Veja no corpo**: foto grande da loja com pins; cada pin abre um cartão
    com a peça (nome, preço, tamanho) e "Adicionar à sacola". Pins em `data/looks.json`.
-5. **A rua é sua**: carrossel 3D de looks (centro em foco, laterais desfocadas e
+5. **Monte seu look**: carrossel 3D de looks (centro em foco, laterais desfocadas e
    menores), arrastável e com setas/teclado. Painel "Compre o look": peças do look,
    seletor de tamanho/cor por peça, total e "Adicionar o look" (soma as linhas ao
    carrinho existente, uma por peça).
-6. **Direto da arara**: cartões de peças pendurados numa barra de latão por
+6. **Na arara**: cartões de peças pendurados numa barra de latão por
    cabides; balançam ao passar o mouse (e ao entrar na tela, no toque).
 7. **Manifesto**: seção escura com texto sobre a Beatrice que revela letra a
    letra com o scroll (GSAP SplitText + ScrollTrigger). Texto é copy provisória,

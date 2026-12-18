@@ -45,7 +45,7 @@ export default function Loader() {
 
   if (!ativo) return null;
   return (
-    <div ref={raiz} aria-hidden="true" className="fixed inset-0 z-[100] grid place-items-center bg-creme">
+    <div ref={raiz} aria-hidden="true" className="loader-tela fixed inset-0 z-[100] grid place-items-center bg-creme">
       <svg viewBox="0 0 110 100" className="h-28 w-28">
         <path
           ref={tracado}
