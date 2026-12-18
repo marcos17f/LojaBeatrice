@@ -284,3 +284,4 @@ h1,h2{font-weight:500;line-height:.92;letter-spacing:-.01em;text-transform:upper
 .visit-addr{font-weight:500}
 .visit iframe{width:100%;max-width:560px;height:340px;margin-top:12px;border:0}
 @media(max-width:800px){.gift,.swap{grid-template-columns:minmax(0,1fr)}.visit{grid-template-columns:minmax(0,1fr)}.visit-media{height:auto;width:min(100%,400px)}.visit iframe{height:260px;max-width:none}}
+.foot-bar b{font-weight:600;color:rgba(255,255,255,.85)}

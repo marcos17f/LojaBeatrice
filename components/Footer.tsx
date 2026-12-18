@@ -39,6 +39,7 @@ export default function Footer() {
       <div className="foot-word" aria-hidden>Beatrice</div>
       <div className="foot-bar">
         <span>© {ano} Beatrice · Moda com elegância e exclusividade · {LOJA.endereco.split(",").slice(-2).join(",").trim()} · Enviamos para todo o Brasil</span>
+        <span>Desenvolvido por <b>MarcosLab</b></span>
         <a href="#topo">Voltar ao topo ↑</a>
       </div>
     </footer>
