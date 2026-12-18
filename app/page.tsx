@@ -9,6 +9,7 @@ import { FiltroProvider } from "@/components/FiltroProvider";
 import Hero from "@/components/Hero";
 import IconeSacola from "@/components/IconeSacola";
 import Loader from "@/components/Loader";
+import MonteSeuLook from "@/components/MonteSeuLook";
 import Rodape from "@/components/Rodape";
 import Trocas from "@/components/Trocas";
 import VisiteALoja from "@/components/VisiteALoja";
@@ -22,6 +23,7 @@ export default function Home() {
         <Hero />
         <Categorias />
         <VejaNoCorpo />
+        <MonteSeuLook />
         <ElasUsam />
         <Colecao />
         <AgrotecShow />

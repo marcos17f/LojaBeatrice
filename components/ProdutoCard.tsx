@@ -5,6 +5,7 @@ import { useState } from "react";
 import { moeda } from "@/lib/whatsapp";
 import type { Produto } from "@/lib/types";
 import { useCart } from "./CartProvider";
+import Opcoes from "./Opcoes";
 
 export default function ProdutoCard({ produto }: { produto: Produto }) {
   const { adicionar, setAberto } = useCart();
@@ -25,23 +26,6 @@ export default function ProdutoCard({ produto }: { produto: Produto }) {
     setAberto(true);
   };
 
-  const opcoes = (titulo: string, lista: string[], atual: string, mudar: (v: string) => void) =>
-    lista.length > 0 && (
-      <div role="group" aria-label={titulo} className="flex flex-wrap gap-2">
-        {lista.map((o) => (
-          <button
-            key={o}
-            type="button"
-            aria-pressed={atual === o}
-            onClick={() => mudar(o)}
-            className={`min-w-10 border px-3 py-1 text-sm transition-colors ${atual === o ? "border-cafe bg-cafe text-creme" : "border-cafe/30"}`}
-          >
-            {o}
-          </button>
-        ))}
-      </div>
-    );
-
   return (
     <article className="flex flex-col gap-3">
       <div className="relative aspect-[4/5] overflow-hidden bg-creme-escuro">
@@ -56,8 +40,8 @@ export default function ProdutoCard({ produto }: { produto: Produto }) {
       </div>
       {produto.disponivel && (
         <>
-          {opcoes("Tamanho", produto.tamanhos, tamanho, setTamanho)}
-          {opcoes("Cor", produto.cores, cor, setCor)}
+          <Opcoes titulo="Tamanho" lista={produto.tamanhos} atual={tamanho} mudar={setTamanho} />
+          <Opcoes titulo="Cor" lista={produto.cores} atual={cor} mudar={setCor} />
           <button
             onClick={comprar}
             disabled={!pronto}
