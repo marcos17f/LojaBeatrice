@@ -1,6 +1,6 @@
 import { describe, expect, test } from "vitest";
-import { adicionar, alterarQtd, chaveLinha, remover, total } from "./cart";
-import type { Linha } from "./types";
+import { adicionar, alterarQtd, chaveLinha, reconciliar, remover, total } from "./cart";
+import type { Linha, Produto } from "./types";
 
 const vestido: Linha = { id: "v1", nome: "Vestido", preco: 100, tamanho: "M", cor: "rosa", qtd: 1 };
 
@@ -42,5 +42,27 @@ describe("carrinho", () => {
   test("total soma preco * qtd e vazio é 0", () => {
     expect(total([{ ...vestido, qtd: 2 }, { ...vestido, id: "x", preco: 50 }])).toBe(250);
     expect(total([])).toBe(0);
+  });
+});
+
+describe("reconciliar com o catálogo", () => {
+  const produto: Produto = {
+    id: "v1", nome: "Vestido Novo", preco: 120, categoria: "vestidos", fotos: [],
+    tamanhos: ["M"], cores: ["rosa"], disponivel: true,
+  };
+
+  test("atualiza nome e preço a partir do catálogo", () => {
+    const r = reconciliar([vestido], [produto]);
+    expect(r).toEqual([{ ...vestido, nome: "Vestido Novo", preco: 120 }]);
+  });
+
+  test("descarta peça que saiu do catálogo ou ficou indisponível", () => {
+    expect(reconciliar([vestido], [])).toEqual([]);
+    expect(reconciliar([vestido], [{ ...produto, disponivel: false }])).toEqual([]);
+  });
+
+  test("descarta linha com tamanho ou cor que não existem mais", () => {
+    expect(reconciliar([{ ...vestido, tamanho: "GG" }], [produto])).toEqual([]);
+    expect(reconciliar([{ ...vestido, cor: "azul" }], [produto])).toEqual([]);
   });
 });

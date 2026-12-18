@@ -1,9 +1,10 @@
 "use client";
 
 import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
+import produtos from "@/data/produtos.json";
 import * as cart from "@/lib/cart";
 import { carregar, salvar } from "@/lib/storage";
-import type { Linha } from "@/lib/types";
+import type { Linha, Produto } from "@/lib/types";
 
 type CartCtx = {
   linhas: Linha[];
@@ -25,7 +26,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
 
   // lê o storage só no cliente, depois da hidratação, para não divergir do HTML do servidor
   useEffect(() => {
-    setLinhas(carregar());
+    setLinhas(cart.reconciliar(carregar(), produtos as Produto[]));
     setHidratado(true);
   }, []);
 

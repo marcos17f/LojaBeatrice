@@ -1,4 +1,4 @@
-import type { Linha } from "./types";
+import type { Linha, Produto } from "./types";
 
 export const chaveLinha = (l: Pick<Linha, "id" | "tamanho" | "cor">) =>
   `${l.id}|${l.tamanho ?? ""}|${l.cor ?? ""}`;
@@ -20,3 +20,14 @@ export const remover = (linhas: Linha[], chave: string): Linha[] =>
 
 export const total = (linhas: Linha[]): number =>
   linhas.reduce((soma, l) => soma + l.preco * l.qtd, 0);
+
+// Alinha linhas salvas ao catálogo atual: preço e nome frescos; some o que saiu, esgotou ou perdeu tamanho/cor.
+export function reconciliar(linhas: Linha[], produtos: Produto[]): Linha[] {
+  return linhas.flatMap((l) => {
+    const p = produtos.find((x) => x.id === l.id);
+    if (!p || !p.disponivel) return [];
+    if (l.tamanho && !p.tamanhos.includes(l.tamanho)) return [];
+    if (l.cor && !p.cores.includes(l.cor)) return [];
+    return [{ ...l, nome: p.nome, preco: p.preco }];
+  });
+}

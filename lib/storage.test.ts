@@ -34,3 +34,17 @@ describe("storage da sacola", () => {
     expect(() => salvar([])).not.toThrow();
   });
 });
+
+describe("storage ignora linhas inválidas", () => {
+  const ok = { id: "a", nome: "A", preco: 10, qtd: 1 };
+  test.each([
+    ["null", null],
+    ["sem preço e qtd", { id: "x", nome: "A" }],
+    ["qtd string", { ...ok, qtd: "2" }],
+    ["qtd zero", { ...ok, qtd: 0 }],
+    ["preço NaN/não numérico", { ...ok, preco: "10" }],
+  ])("descarta linha %s e mantém as boas", (_nome, ruim) => {
+    stub({ getItem: () => JSON.stringify([ruim, ok]) });
+    expect(carregar()).toEqual([ok]);
+  });
+});
