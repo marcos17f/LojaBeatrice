@@ -3,7 +3,7 @@ import { join } from "node:path";
 import { describe, expect, test } from "vitest";
 import {
   WHATSAPP, allProducts, brl, byId, campanha, categories, cover, elasUsam, heroReels,
-  looks, poster, provadores, sizeOptions, waLink,
+  fachada, looks, poster, provadores, sizeOptions, waLink,
 } from "../data/catalog";
 
 const noDisco = (caminho: string) => existsSync(join(process.cwd(), "public", caminho));
@@ -60,8 +60,8 @@ describe("integridade dos dados", () => {
   test("todo arquivo de mídia referenciado existe em public/", () => {
     const arquivos = [
       ...allProducts.flatMap((p) => [...p.imgs, ...(p.video ? [p.video] : [])]),
-      ...campanha, ...elasUsam, ...provadores, ...heroReels,
-      ...[...provadores, ...heroReels].map(poster),
+      ...campanha, ...elasUsam, ...provadores, ...heroReels, fachada,
+      ...[...provadores, ...heroReels, fachada].map(poster),
     ];
     for (const a of arquivos) expect(noDisco(a), a).toBe(true);
     for (const p of allProducts) expect(cover(p), p.id).toBeTruthy();

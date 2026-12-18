@@ -1,42 +1,35 @@
-"use client";
+"use client"
 
-import { useState } from "react";
-import produtos from "@/data/produtos.json";
-import type { Produto } from "@/lib/types";
-import { moeda } from "@/lib/whatsapp";
-import { useCart } from "./CartProvider";
+import { useState } from "react"
+import { allProducts, brl } from "@/data/catalog"
+import { useCart } from "./Cart"
 
+const cartoes = allProducts.filter((p) => p.cat === "cartao-presente")
+
+// Cartão presente: valores fixos; entra na sacola como qualquer peça (sem tamanho).
 export default function CartaoPresente() {
-  const { adicionar, setAberto } = useCart();
-  const cartoes = (produtos as Produto[]).filter((p) => p.categoria === "cartao-presente");
-  const [escolhido, setEscolhido] = useState(cartoes[0]?.id ?? "");
-  const cartao = cartoes.find((c) => c.id === escolhido);
-
-  const comprar = () => {
-    if (!cartao) return;
-    adicionar({ id: cartao.id, nome: cartao.nome, preco: cartao.preco, qtd: 1 });
-    setAberto(true);
-  };
+  const { add } = useCart()
+  const [id, setId] = useState(cartoes[0]?.id ?? "")
+  const atual = cartoes.find((c) => c.id === id)
+  if (!atual) return null
 
   return (
-    <section id="cartao-presente" className="bg-creme-escuro px-4 py-20 sm:px-6">
-      <div className="mx-auto max-w-2xl text-center">
-        <h2 className="mb-4 text-4xl sm:text-5xl">Cartão Presente</h2>
-        <p className="mb-8">Presenteie com elegância: ela escolhe a peça que mais gostar.</p>
-        <div role="group" aria-label="Valor do cartão" className="mb-8 flex justify-center gap-3">
+    <section id="cartao" className="gift stripes" aria-labelledby="gift-h">
+      <div className="gift-card" aria-hidden>
+        <img src="/media/brand/b.svg" alt="" width={56} height={52} />
+        <b>{brl(atual.price)}</b>
+        <small>Cartão presente</small>
+      </div>
+      <div className="gift-txt">
+        <h2 id="gift-h">Cartão<br />presente</h2>
+        <p>Presenteie com elegância: ela escolhe a peça que mais gostar.</p>
+        <div className="tabs" role="group" aria-label="Valor do cartão">
           {cartoes.map((c) => (
-            <button
-              key={c.id}
-              aria-pressed={escolhido === c.id}
-              onClick={() => setEscolhido(c.id)}
-              className={`border px-5 py-2 transition-colors ${escolhido === c.id ? "border-cafe bg-cafe text-creme" : "border-cafe/30"}`}
-            >
-              {moeda(c.preco)}
-            </button>
+            <button key={c.id} aria-pressed={c.id === id} className={c.id === id ? "on" : ""} onClick={() => setId(c.id)}>{brl(c.price)}</button>
           ))}
         </div>
-        <button onClick={comprar} className="bg-dourado px-8 py-3 text-creme">Adicionar à sacola</button>
+        <button className="pill dark" data-cursor="Adicionar" onClick={() => add(atual.id)}>Adicionar à sacola →</button>
       </div>
     </section>
-  );
+  )
 }
