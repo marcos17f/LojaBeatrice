@@ -4,6 +4,7 @@ import CartaoPresente from "@/components/CartaoPresente";
 import Categorias from "@/components/Categorias";
 import Colecao from "@/components/Colecao";
 import ElasUsam from "@/components/ElasUsam";
+import VejaNoCorpo from "@/components/VejaNoCorpo";
 import { FiltroProvider } from "@/components/FiltroProvider";
 import Hero from "@/components/Hero";
 import IconeSacola from "@/components/IconeSacola";
@@ -20,6 +21,7 @@ export default function Home() {
       <Animar>
         <Hero />
         <Categorias />
+        <VejaNoCorpo />
         <ElasUsam />
         <Colecao />
         <AgrotecShow />
